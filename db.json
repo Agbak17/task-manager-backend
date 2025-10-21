@@ -1,0 +1,19 @@
+{
+  "tasks": [
+    {
+      "id": 2,
+      "text": "Build Task Manager API",
+      "completed": true
+    },
+    {
+      "id": 1760602851369,
+      "text": "Test new task from curl",
+      "completed": false
+    },
+    {
+      "id": 1760662254141,
+      "text": "Play football",
+      "completed": false
+    }
+  ]
+}
