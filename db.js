@@ -2,11 +2,10 @@ import pkg from "pg";
 const { Pool } = pkg;
 
 const pool = new Pool({
-  user: "postgres",
-  host: "localhost",
-  database: "task_manager_db",
-  password: "PgatP7eioz.",
-  port: 5432,
+  connectionString: process.env.DATABASE_URL, // Render will inject this
+  ssl: {
+    rejectUnauthorized: false, // Needed for Render's managed PostgreSQL
+  },
 });
 
 export default pool;
