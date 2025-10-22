@@ -23,12 +23,12 @@ app.get("/tasks", async (req, res) => {
 
 // Add a new task
 app.post("/tasks", async (req, res) => {
-  const { text } = req.body;
+  const { title } = req.body;
   console.log("📦 Received body:", req.body);
   try {
     const result = await pool.query(
-      "INSERT INTO tasks (text, completed) VALUES ($1, $2) RETURNING *",
-      [text, false]
+      "INSERT INTO tasks (title, completed) VALUES ($1, $2) RETURNING *",
+      [title, false]
     );
     res.status(201).json(result.rows[0]);
   } catch (err) {
@@ -40,12 +40,12 @@ app.post("/tasks", async (req, res) => {
 // Update task (edit or toggle complete)
 app.patch("/tasks/:id", async (req, res) => {
   const { id } = req.params;
-  const { text, completed } = req.body;
+  const { title, completed } = req.body;
 
   try {
     const result = await pool.query(
-      "UPDATE tasks SET text = COALESCE($1, text), completed = COALESCE($2, completed) WHERE id = $3 RETURNING *",
-      [text, completed, id]
+      "UPDATE tasks SET title = COALESCE($1, title), completed = COALESCE($2, completed) WHERE id = $3 RETURNING *",
+      [title, completed, id]
     );
     res.json(result.rows[0]);
   } catch (err) {
